@@ -1,0 +1,85 @@
+/* ガラスの海。全体指定は置かず、.gs- 配下に閉じる。
+   ガラス質感は Glisse 部品が担う（CSS近似はしない）。 */
+
+html, body, #root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #a8c6c8;
+}
+
+.gs-app {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.gs-canvas, .gs-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.gs-video { object-fit: cover; }
+.gs-video-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gs-head {
+  position: absolute;
+  top: calc(20px + env(safe-area-inset-top));
+  left: 24px;
+  pointer-events: none;
+  color: rgba(38, 74, 84, 0.82);
+}
+.gs-head h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+.gs-hint {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: rgba(38, 74, 84, 0.58);
+  transition: opacity 0.8s ease;
+}
+.gs-hint-gone { opacity: 0; }
+
+.gs-bar-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.gs-bar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px;
+  border-radius: 999px;
+}
+.gs-bar .lg-button { min-width: 92px; }
+.gs-bar .gs-rain-on { color: #14586b; font-weight: 700; }
+
+@media (max-width: 340px) {
+  .gs-bar { padding: 6px; }
+  .gs-bar .lg-button { min-width: 80px; font-size: 13.5px; }
+  .gs-head { left: 18px; }
+}
